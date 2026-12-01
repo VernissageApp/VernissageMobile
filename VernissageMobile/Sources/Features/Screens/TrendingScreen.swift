@@ -57,15 +57,15 @@ struct TrendingScreen: View {
                         showAccountSwitcher = true
                     }
                 }
+                .sharedBackgroundVisibility(.hidden)
 
-                ToolbarItem(placement: .topBarTrailing) {
-                    HStack(spacing: 12) {
-                        AddToolbarButtonView {
-                            showAddSheet = true
-                        }
-                        SettingsToolbarButtonView()
-                        NotificationsToolbarButtonView()
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    AddToolbarButtonView {
+                        showAddSheet = true
                     }
+
+                    MessagesToolbarButtonView()
+                    NotificationsToolbarButtonView()
                 }
             }
             .navigationDestination(isPresented: $isShowingProfile) {

@@ -78,7 +78,20 @@ struct ContentCredentialsParser {
     }
 
     private func author(_ manifest: ContentCredentialsJSON) -> String? {
-        let assertion = assertions(manifest).first { assertion in
+        let manifestAssertions = assertions(manifest)
+        for assertion in manifestAssertions {
+            guard let label = assertion["label"]?.string,
+                  label.wholeMatch(of: #/cawg\.metadata(?:__[0-9]+)?/#) != nil,
+                  let creator = assertion["data"]?["dc:creator"] else {
+                continue
+            }
+
+            if let name = creator.string ?? creator.array.lazy.compactMap(\.string).first {
+                return name
+            }
+        }
+
+        let assertion = manifestAssertions.first { assertion in
             assertion["label"]?.string?.contains("schema-org.CreativeWork") == true
         }
         let data = assertion?["data"]
@@ -89,7 +102,7 @@ struct ContentCredentialsParser {
         let assertion = assertions(manifest).first { assertion in
             assertion["label"]?.string == "cawg.identity"
         }
-        return assertion?["data"]?["signature_info"]?["issuer"]?.displayString ?? author(manifest)
+        return assertion?["data"]?["signature_info"]?["issuer"]?.displayString
     }
 
     private func appOrDeviceUsed(

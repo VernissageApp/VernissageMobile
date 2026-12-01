@@ -45,7 +45,11 @@ struct ContentCredentialsCardView: View {
             if credentials.verificationStatus != .untrusted || credentials.identityVerificationWarning != nil {
                 ContentCredentialsSummaryView(credentials: credentials)
             }
-            ContentCredentialsFieldView(title: "Author", value: credentials.author ?? credentials.signatureIssuer)
+            if let author = credentials.author {
+                ContentCredentialsFieldView(title: AppConstants.ContentCredentials.author, value: author)
+            } else {
+                ContentCredentialsFieldView(title: AppConstants.ContentCredentials.signedBy, value: credentials.signatureIssuer)
+            }
             ContentCredentialsFieldView(
                 title: AppConstants.ContentCredentials.appOrDeviceUsed,
                 value: credentials.appOrDeviceUsed

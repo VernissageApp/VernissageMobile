@@ -15,13 +15,14 @@ struct ContentCredentialsDetailsView: View {
                 title: credentials.identityVerificationWarning == nil ? "Identity" : "Unverified identity",
                 value: credentials.identity
             )
+            ContentCredentialsFieldView(title: AppConstants.ContentCredentials.author, value: credentials.author)
             ContentCredentialsFieldView(
                 title: AppConstants.ContentCredentials.appOrDeviceUsed,
                 value: credentials.appOrDeviceUsed
             )
             ContentCredentialsFieldView(title: "Format", value: credentials.format)
             ContentCredentialsFieldView(title: "Produced with", value: credentials.claimGenerator)
-            ContentCredentialsFieldView(title: "Signed by", value: credentials.signatureIssuer)
+            ContentCredentialsFieldView(title: AppConstants.ContentCredentials.signedBy, value: credentials.signatureIssuer)
             ContentCredentialsFieldView(
                 title: AppConstants.ContentCredentials.signedAt,
                 value: credentials.signedAt?.formatted(.dateTime.day().month().year().hour().minute().second())

@@ -10,6 +10,8 @@ import Foundation
 enum AppConstants {
     enum ContentCredentials {
         static let title = "Content Credentials"
+        static let author = "Author"
+        static let signedBy = "Signed by"
         static let signedAt = "Signed at"
         static let symbol = "checkmark.seal"
         static let minimumTapSize: CGFloat = 44
